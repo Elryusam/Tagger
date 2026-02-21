@@ -1,0 +1,14 @@
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+// Un reset básico para botones
+button {
+  cursor: pointer;
+  font-family: inherit;
+}

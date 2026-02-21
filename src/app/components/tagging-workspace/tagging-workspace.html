@@ -1,0 +1,98 @@
+<app-loading-overlay [show]="isLoadingProject" message="Cargando proyecto..."></app-loading-overlay>
+<app-loading-overlay [show]="isDownloading" message="Generando ZIP..."></app-loading-overlay>
+
+<div class="workspace-container">
+  
+  <div class="main-column">
+    
+    <div class="top-nav">
+      <button class="nav-link" (click)="goBack()">❮ Volver a Revisión</button>
+      <span class="proj-title">{{ dataManager.activeProjectName }}</span>
+      <button class="nav-link" (click)="goToDashboard()">🏠 Dashboard</button>
+    </div>
+
+    <div class="control-panel">
+      <div class="progress-section">
+        <div class="progress-labels">
+          <span>Progreso: {{ processedCount }} / {{ images.length }}</span>
+          <span *ngIf="isProcessing" class="status-badge processing">⚡ Procesando...</span>
+          <span *ngIf="isPaused && processedCount < images.length" class="status-badge paused">⏸️ Pausado</span>
+          <span *ngIf="!isProcessing && !isPaused && allDone" class="status-badge done">✅ Completado</span>
+          <span *ngIf="!isProcessing && !isPaused && hasErrors && allProcessed" class="status-badge has-errors">⚠️ Con errores</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="(processedCount / images.length) * 100"></div>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button class="btn-control" (click)="togglePause()" [disabled]="allProcessed">
+          {{ isPaused ? '▶️ Reanudar' : '⏸️ Pausar' }}
+        </button>
+        
+        <button class="btn-control warning" (click)="retryErrors()" [disabled]="!hasErrors">
+          🔄 Reintentar Errores
+        </button>
+
+        <button class="btn-control download" (click)="downloadZip()" [disabled]="!allDone || isDownloading">
+          💾 Descargar ZIP
+        </button>
+      </div>
+    </div>
+
+    <div class="images-grid">
+      <div 
+        *ngFor="let img of images; let i = index" 
+        class="image-card"
+        [id]="'card-' + i"
+        [class.processing]="img.status === 'processing'"
+        [class.done]="img.status === 'done'"
+        [class.error]="img.status === 'error'"
+      >
+        <div class="card-image">
+          <img [src]="img.previewUrl" loading="lazy">
+          <div class="status-overlay" *ngIf="img.status === 'processing'">
+            <div class="spinner"></div>
+          </div>
+          <div class="error-overlay" *ngIf="img.status === 'error'">
+            <span class="error-icon">⚠️</span>
+            <span class="error-text">{{ img.tags || 'Error' }}</span>
+            <button class="btn-retry-single" (click)="retrySingleImage(i)">🔄 Reintentar</button>
+          </div>
+        </div>
+
+        <div class="card-tags">
+          <div class="tags-list">
+            <span *ngFor="let tag of getTags(img)" class="tag-chip">
+              {{ tag }}
+              <span class="remove-x" (click)="removeTag(i, tag)">×</span>
+            </span>
+          </div>
+          <input 
+            type="text" 
+            class="add-tag-input" 
+            placeholder="+ añadir tag"
+            (keydown.enter)="addTag(i, $event)"
+          >
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <aside class="stats-column">
+    <h3>📊 Frecuencia de Tags</h3>
+    <div class="freq-legend">
+      <span class="legend-label">Menor</span>
+      <div class="legend-bar"></div>
+      <span class="legend-label">Mayor</span>
+    </div>
+    <div class="stats-list">
+      <div *ngFor="let stat of tagStats" class="stat-item" [ngStyle]="getFreqColor(stat.count)">
+        <span class="tag-name">{{ stat.tag }}</span>
+        <span class="tag-count">{{ stat.count }}</span>
+      </div>
+    </div>
+  </aside>
+
+</div>

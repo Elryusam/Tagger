@@ -1,0 +1,211 @@
+// Variables
+$primary: #4f46e5; // Indigo
+$surface: #ffffff;
+$bg: #f3f4f6;
+$border: #e5e7eb;
+
+.setup-container {
+  max-width: 600px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+header {
+  margin-bottom: 30px;
+  h1 { margin: 0; color: #111827; }
+  .subtitle { color: #6b7280; margin-top: 5px; }
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+  h2 { margin-top: 0; font-size: 1.2rem; color: #374151; border-bottom: 2px solid $bg; padding-bottom: 10px; margin-bottom: 20px;}
+}
+
+.input-group {
+  margin-bottom: 15px;
+  label { display: block; font-weight: 600; margin-bottom: 5px; color: #374151; }
+  input { 
+    width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; box-sizing: border-box;
+    &:focus { outline: none; border-color: $primary; ring: 2px solid rgba($primary, 0.2); }
+  }
+  small { color: #9ca3af; display: block; margin-top: 4px; }
+}
+
+.upload-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  transition: all 0.2s;
+  
+  &.has-files { border-color: #10b981; background: #ecfdf5; }
+  
+  input { display: none; }
+  
+  .btn-upload {
+    display: inline-block; padding: 12px 24px; background: #e5e7eb; color: #374151;
+    border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+    &:hover { background: #d1d5db; }
+  }
+}
+
+.file-status { margin-top: 15px; color: #059669; }
+
+.btn-start {
+  background: $primary; color: white; border: none; padding: 15px 40px;
+  font-size: 1.1rem; border-radius: 8px; font-weight: bold; width: 100%;
+  transition: transform 0.1s;
+  
+  &:hover:not(:disabled) { background: darken($primary, 10%); transform: translateY(-2px); }
+  &:disabled { background: #9ca3af; cursor: not-allowed; }
+}
+
+// Loader simple
+.spinner {
+  width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: $primary;
+  border-radius: 50%; margin: 0 auto 10px; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.key-row {
+  display: flex; gap: 10px;
+  input { flex: 1; }
+  .btn-save { background: #374151; color: white; border: none; border-radius: 6px; padding: 0 15px; cursor: pointer; }
+}
+
+.key-saved-panel {
+  background: #ecfdf5; border: 1px solid #10b981; padding: 15px; border-radius: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+  .check-text { font-weight: bold; color: #047857; }
+  .btn-remove { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+}
+
+.input-highlight {
+  border-color: #4f46e5 !important;
+  background-color: #eef2ff;
+}
+
+.required { color: red; }
+
+.project-header {
+  display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 20px;
+  
+  .btn-back {
+    background: none; border: none; color: #6b7280; cursor: pointer; font-size: 0.9rem; margin-bottom: 5px; padding: 0;
+    &:hover { color: #111827; text-decoration: underline; }
+  }
+  
+  .title-group {
+    h1 { margin: 0; font-size: 1.8rem; color: #1f2937; }
+    .badge { background: #e0e7ff; color: #4f46e5; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+  }
+}
+.btn-exit { background: #6b7280; color: white; margin-right: 10px; }
+
+// Variables
+$primary: #4f46e5;
+
+.setup-container {
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+// HEADER DEL PROYECTO
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+  .btn-back {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #4b5563;
+    transition: all 0.2s;
+    &:hover { background: #f3f4f6; color: #111827; }
+  }
+
+  .project-info {
+    text-align: right;
+    .label { font-size: 0.8rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+    .project-name { margin: 0; font-size: 1.5rem; color: $primary; }
+  }
+}
+
+// RESTO DE ESTILOS (Cards, Inputs) se mantienen igual...
+.card {
+  background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px;
+}
+
+.alert-box {
+  padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;
+  &.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+}
+
+.main-content.disabled {
+  opacity: 0.5; pointer-events: none; // Bloquear todo si no hay API Key
+}
+.info-row {
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+
+  .info-label { font-weight: bold; color: #4b5563; font-size: 0.9rem; }
+  .info-value { font-family: monospace; font-size: 1.1rem; color: #4f46e5; font-weight: bold; }
+}
+.global-loading-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: white; z-index: 999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  p { margin-top: 15px; color: #6b7280; font-weight: 500; }
+}
+
+// SPINNER
+.spinner {
+  border: 4px solid #f3f3f3; border-top: 4px solid #4f46e5; border-radius: 50%;
+  animation: spin 1s linear infinite;
+  
+  &.large { width: 50px; height: 50px; }
+  &.small { width: 20px; height: 20px; border-width: 2px; border-top-width: 2px; display: inline-block; vertical-align: middle; margin-right: 10px; }
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+// ESTADO UPLOADING EN LA CAJA
+.upload-box {
+  // ... estilos base ...
+  transition: all 0.3s;
+
+  &.uploading {
+    background: #f0fdf4; // Verde muy claro
+    border-color: #10b981;
+    pointer-events: none; // Evita clics
+    .btn-upload { color: #059669; }
+  }
+}
+
+// Deshabilitar botón start si subiendo
+.btn-start:disabled {
+  opacity: 0.5; cursor: not-allowed; filter: grayscale(1);
+}

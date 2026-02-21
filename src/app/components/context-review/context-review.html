@@ -1,0 +1,72 @@
+<app-loading-overlay [show]="isLoadingProject" message="Cargando revisión..."></app-loading-overlay>
+
+<div class="review-layout">
+  
+  <header class="project-header" style="margin-bottom: 10px; padding: 10px;">
+    <button class="btn-back" style="background:none; border:none; cursor:pointer;" (click)="goBack()">❮ Volver a Configuración</button>
+    <div class="project-info" style="text-align:right;">
+      <span style="font-size:0.8rem; color:#6b7280;">REVISIÓN DE CONTEXTO</span>
+      <h3 style="margin:0; color:#4f46e5;">{{ dataManager.activeProjectName }}</h3>
+    </div>
+  </header>
+
+  <div class="carousel-section">
+    <div class="carousel-wrapper">
+      <button class="nav-btn prev" (click)="prevImage()">❮</button>
+      <div class="image-viewer">
+        <img [src]="sampleImages[currentImageIndex]" class="main-img" *ngIf="sampleImages.length">
+        <div class="img-counter">{{ currentImageIndex + 1 }} / {{ sampleImages.length }}</div>
+      </div>
+      <button class="nav-btn next" (click)="nextImage()">❯</button>
+    </div>
+  </div>
+
+  <div class="main-split">
+    
+    <section class="chat-panel">
+      <div class="panel-header">
+        <span>💬 Asistente de Diseño</span>
+        <small class="status" *ngIf="isRefining">Escribiendo...</small>
+      </div>
+      <div class="chat-messages">
+        <div *ngFor="let msg of chatHistory" class="message" [ngClass]="msg.role">
+          <div class="avatar">{{ msg.role === 'ai' ? '🤖' : '👤' }}</div>
+          <div class="bubble">{{ msg.text }}</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input 
+          type="text" 
+          [(ngModel)]="userFeedback" 
+          (keydown.enter)="sendCorrection()"
+          placeholder="Correcciones (ej: 'Ojos azules')..."
+          [disabled]="isRefining"
+        >
+        <button (click)="sendCorrection()" [disabled]="isRefining || !userFeedback">Enviar</button>
+      </div>
+    </section>
+
+    <section class="tags-panel">
+      <div class="panel-header">
+        <span>🏷️ Tags Globales</span>
+      </div>
+      <textarea 
+        [(ngModel)]="tags" 
+        class="tags-editor"
+        placeholder="Generando tags..."
+      ></textarea>
+      <div class="actions">
+        <button class="btn-go-work" *ngIf="hasTaggedImages" (click)="goToWork()">
+          ➡️ Ir al Workspace
+        </button>
+        <button class="btn-confirm" (click)="confirmAndContinue()">
+          ✅ Confirmar y Etiquetar
+        </button>
+        <button class="btn-reset" *ngIf="hasTaggedImages" (click)="resetAndReprocess()">
+          🔄 Re-etiquetar Todo
+        </button>
+      </div>
+    </section>
+
+  </div>
+</div>

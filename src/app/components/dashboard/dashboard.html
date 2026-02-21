@@ -1,0 +1,65 @@
+<app-loading-overlay [show]="isLoading" message="Cargando proyectos..."></app-loading-overlay>
+
+<div class="dashboard-container">
+  
+  <header>
+    <h1>🏷️ Gestor de Datasets Booru</h1>
+    
+    <div class="api-key-panel" [class.valid]="hasSavedKey">
+      <div class="status-icon">{{ hasSavedKey ? '✅' : '⚠️' }}</div>
+      <div class="input-area">
+        <label>Google API Key (Global)</label>
+        <div class="row">
+          <input 
+            type="password" 
+            [(ngModel)]="apiKeyInput" 
+            [disabled]="hasSavedKey"
+            placeholder="Pega tu AIza... key aquí"
+          >
+          <button *ngIf="!hasSavedKey" (click)="saveGlobalKey()" class="btn-save">Guardar</button>
+          <button *ngIf="hasSavedKey" (click)="removeGlobalKey()" class="btn-remove">Cambiar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div *ngIf="isCreating" class="creation-modal">
+    <h3>Nuevo Proyecto</h3>
+    
+    <div class="form-group">
+      <label>Nombre del Personaje/Proyecto *</label>
+      <input type="text" [(ngModel)]="newProjectName" placeholder="Ej: Satoru Gojo Lora">
+    </div>
+
+    <div class="form-group">
+      <label>Palabra de Activación (Trigger Word) *</label>
+      <input type="text" [(ngModel)]="newProjectTrigger" placeholder="Ej: satoru_gojo">
+      <small>Obligatorio. Se usará en todos los tags.</small>
+    </div>
+
+    <div class="modal-actions">
+      <button (click)="cancelCreation()" class="btn-cancel">Cancelar</button>
+      <button (click)="confirmCreation()" class="btn-confirm" [disabled]="!newProjectName || !newProjectTrigger">Crear</button>
+    </div>
+  </div>
+
+  <div class="projects-grid" *ngIf="!isCreating">
+    
+    <div class="project-card new" (click)="startCreation()">
+      <div class="icon">➕</div>
+      <h3>Crear Nuevo</h3>
+    </div>
+
+    <div *ngFor="let p of projects" class="project-card existing" (click)="openProject(p.id!)">
+      <div class="card-header">
+        <h3>{{ p.name }}</h3>
+        <button class="btn-delete" (click)="deleteProject(p.id!, $event)">🗑️</button>
+      </div>
+      <div class="card-info">
+        <p><strong>Trigger:</strong> {{ p.activationWord }}</p>
+        <p class="date">{{ p.lastModified | date:'shortDate' }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>

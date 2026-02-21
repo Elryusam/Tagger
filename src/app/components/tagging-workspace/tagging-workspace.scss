@@ -1,0 +1,294 @@
+$primary: #4f46e5;
+$border: #e5e7eb;
+
+.workspace-container {
+  display: grid;
+  grid-template-columns: 1fr 300px; // Galería flexible | Sidebar fija
+  gap: 20px;
+  height: calc(100vh - 40px); // Ocupar pantalla completa menos margins
+  
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr; // En móviles una sola columna
+    height: auto;
+  }
+}
+
+// --- HEADER ---
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  .buttons button {
+    padding: 8px 16px; border: none; border-radius: 6px; font-weight: bold; margin-left: 10px;
+    &.btn-retry { background: #fef3c7; color: #92400e; }
+    &.btn-zip { background: #10b981; color: white; }
+    &:hover { filter: brightness(0.95); }
+  }
+}
+
+// --- GRID IMÁGENES ---
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+  padding-bottom: 50px; // Espacio extra abajo
+}
+
+.image-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+  position: relative; // Para los overlays
+
+  &.processing { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); }
+  &.done { border-color: #10b981; }
+  &.error { border-color: #ef4444; background: #fef2f2; }
+
+  // --- CORRECCIÓN DE IMAGEN ---
+  .card-image {
+    height: 200px; // Altura fija para uniformidad
+    width: 100%;
+    background: #f3f4f6; // Fondo gris suave
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain; // Asegura que se vea entera sin estirarse
+      display: block;
+    }
+
+    // Overlays (Spinner / Error)
+    .status-overlay, .error-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.8);
+      z-index: 10;
+    }
+
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid #e5e7eb;
+      border-top-color: #4f46e5;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    .error-overlay {
+      background: rgba(254, 226, 226, 0.9);
+      color: #b91c1c; font-weight: bold; flex-direction: column; text-align: center; padding: 10px;
+      font-size: 0.8rem;
+
+      .error-icon { font-size: 1.5rem; }
+      .error-text { font-size: 0.75rem; margin: 4px 0; max-width: 90%; word-break: break-word; }
+      .btn-retry-single {
+        margin-top: 6px;
+        padding: 4px 12px;
+        border: none;
+        border-radius: 6px;
+        background: #ef4444;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+        &:hover { background: #dc2626; }
+      }
+    }
+  }
+
+  // --- ÁREA DE TAGS ---
+  .card-tags {
+    flex: 1;
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+    min-height: 100px; // Altura mínima para tags
+
+    .tags-list {
+      display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start;
+      flex: 1; // Ocupa el espacio disponible
+    }
+
+    // ... estilos de chips (tag-chip) ...
+    .tag-chip {
+        background: #e0e7ff; color: #374151; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; display: flex; align-items: center; gap: 4px;
+        .remove-x { cursor: pointer; color: #ef4444; font-weight: bold; &:hover { color: #b91c1c; } }
+    }
+
+    .add-tag-input {
+      width: 100%; border: none; border-bottom: 1px solid #e5e7eb; padding: 5px; font-size: 0.85rem;
+      &:focus { outline: none; border-color: #4f46e5; }
+    }
+  }
+}
+
+// --- CHIPS ---
+.chips-list {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  
+  .chip {
+    background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe;
+    padding: 2px 8px; border-radius: 12px; font-size: 0.85rem;
+    display: inline-flex; align-items: center;
+    
+    .x-btn {
+      margin-left: 5px; cursor: pointer; color: #ef4444; font-weight: bold;
+      &:hover { background: rgba(0,0,0,0.1); border-radius: 50%; }
+    }
+  }
+  
+  .add-tag-input {
+    border: none; border-bottom: 1px dashed #ccc; width: 60px; font-size: 0.8rem; padding: 2px;
+    &:focus { outline: none; border-color: $primary; width: 100px; }
+  }
+}
+
+// --- ESTADÍSTICAS ---
+.stats-column {
+  background: white;
+  border: 1px solid $border;
+  padding: 15px;
+  border-radius: 8px;
+  position: sticky;
+  top: 0;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  h3 { margin-top: 0; margin-bottom: 10px; }
+}
+
+.freq-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  color: #6b7280;
+
+  .legend-label { white-space: nowrap; }
+  .legend-bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #ffffff, #22c55e);
+    border: 1px solid #e5e7eb;
+  }
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+
+    .tag-name { flex: 1; }
+    .tag-count {
+      font-weight: bold;
+      min-width: 28px;
+      text-align: center;
+    }
+  }
+}
+
+.status-badge {
+  &.has-errors {
+    color: #d97706;
+    font-weight: bold;
+  }
+}
+
+.btn-control {
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+$primary: #4f46e5;
+
+// PANEL DE CONTROL
+.control-panel {
+  background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb;
+  margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  
+  @media (max-width: 600px) { flex-direction: column; align-items: stretch; }
+}
+
+.progress-info {
+  flex: 1;
+  h2 { font-size: 1.1rem; margin: 0 0 5px 0; }
+  .progress-bar {
+    height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden;
+    .fill { height: 100%; background: $primary; transition: width 0.3s ease; }
+  }
+}
+
+.buttons {
+  display: flex; gap: 10px;
+  button { padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  .btn-control { background: #374151; color: white; &.paused { background: #d97706; } } // Botón Pausa
+  .btn-zip { background: #059669; color: white; }
+  .btn-retry { background: #d97706; color: white; }
+}
+
+// ESTADOS DE TARJETA
+.card-image {
+  // ... estilos base anteriores ...
+  position: relative;
+  
+  &.pending { opacity: 0.7; }
+  &.processing { 
+    border: 2px solid $primary; 
+    transform: scale(1.02); 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); 
+    z-index: 10;
+  }
+}
+
+// OVERLAY DE ICONO
+.status-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; opacity: 0; transition: opacity 0.2s;
+  
+  // Mostrar overlay solo si procesando o error, o al hacer hover
+  &.processing, &.error { opacity: 1; background: rgba(255,255,255,0.7); }
+}
+
+// Animación de engranaje
+.spin { display: inline-block; animation: spin 2s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+// Texto parpadeante para procesando
+.placeholder-text.active {
+  color: $primary; font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+// Colorear los chips en las tarjetas también para mejor feedback visual
+.chip {
+  &.freq-max { border: 1px solid #fca5a5; background: #fef2f2; } // Rojo suave
+  &.freq-high { border: 1px solid #fdba74; background: #fff7ed; }
+}

@@ -1,0 +1,89 @@
+<div class="setup-container">
+  
+  <app-loading-overlay [show]="isLoadingProject" message="Cargando proyecto y recursos..."></app-loading-overlay>
+
+  <div *ngIf="!isLoadingProject">
+    
+    <header class="project-header">
+      <button class="btn-back" (click)="closeProject()">❮ Volver al Dashboard</button>
+      <div class="project-info">
+        <span class="label">Proyecto Activo</span>
+        <h1 class="project-name">{{ dataManager.activeProjectName }}</h1>
+      </div>
+    </header>
+
+    <div *ngIf="!hasGlobalKey" class="alert-box error">
+      ⚠️ <strong>Falta la API Key Global.</strong> <br>
+      Vuelve al Dashboard para configurarla.
+    </div>
+
+    <div class="main-content" [class.disabled]="!hasGlobalKey">
+      
+      <section class="card config-section">
+        <h2>1. Configuración</h2>
+        <div class="info-row">
+          <div class="info-label">Palabra de Activación:</div>
+          <div class="info-value">{{ activationWordDisplay }}</div>
+        </div>
+        <div class="input-group">
+          <label>Instrucciones Extra (Opcional)</label>
+          <input 
+            type="text" 
+            [(ngModel)]="instructionsInput" 
+            (blur)="onDataChange()"
+            placeholder="Ej: Anime style, monochrome..."
+          >
+        </div>
+      </section>
+
+      <section class="card upload-section">
+        <h2>2. Banco de Imágenes</h2>
+        
+        <div class="upload-box" [class.has-files]="hasFiles" [class.uploading]="isUploading">
+          
+          <input 
+            type="file" 
+            multiple 
+            accept="image/*" 
+            (change)="onFilesSelected($event)" 
+            id="fileInput" 
+            [disabled]="isUploading || isLoadingContext"
+          >
+          
+          <label for="fileInput" class="btn-upload">
+            <ng-container *ngIf="isUploading">
+              <div class="spinner small"></div>
+              <span>{{ uploadStatusText }}</span>
+            </ng-container>
+
+            <ng-container *ngIf="!isUploading">
+              <span *ngIf="!hasFiles">📂 Seleccionar imágenes</span>
+              <span *ngIf="hasFiles">📂 Añadir más imágenes</span>
+            </ng-container>
+          </label>
+        </div>
+
+        <div *ngIf="hasFiles" class="file-status">
+          <p>✅ <strong>{{ imageCount }}</strong> imágenes en base de datos.</p>
+        </div>
+      </section>
+
+      <div class="actions">
+        <div *ngIf="isLoadingContext" class="loading-state">
+          <div class="spinner"></div>
+          <p>Analizando personaje con IA...</p>
+        </div>
+
+        <button 
+          *ngIf="!isLoadingContext" 
+          class="btn-start" 
+          (click)="startProcess()" 
+          [disabled]="!canStart"
+        >
+          🧠 Generar Contexto Global ➡️
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
